@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高通命令 CRC 补全工具</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>高通命令 CRC 补全工具</h1>
+            <p class="subtitle">CRC-16/X25 · 纯本地计算 · 历史记录</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 设置栏 -->
+            <div class="settings-bar">
+                <div class="setting-item">
+                    <label>每行字节数：</label>
+                    <select id="bytesPerLine">
+                        <option value="16">16 字节</option>
+                        <option value="32">32 字节</option>
+                        <option value="64">64 字节</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="showAddress" checked>
+                        显示地址坐标
+                    </label>
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="panel input-panel">
+                <div class="panel-header">
+                    <h2>输入命令 (HEX)</h2>
+                    <div class="panel-actions">
+                        <span class="byte-count" id="inputByteCount">0 字节</span>
+                        <button class="btn-icon" id="btnPaste" title="从粘贴板粘贴">粘贴</button>
+                        <button class="btn-icon" id="btnClearInput" title="清空">清空</button>
+                        <label class="btn-icon file-label">
+                            导入TXT
+                            <input type="file" id="fileInput" accept=".txt" hidden>
+                        </label>
+                    </div>
+                </div>
+                <div class="textarea-wrapper" id="inputWrapper">
+                    <div class="hex-container">
+                        <div class="hex-header" id="inputHeader"></div>
+                        <div class="hex-body">
+                            <div class="hex-address-col" id="inputAddressCol"></div>
+                            <div class="hex-content" id="inputDisplay"></div>
+                        </div>
+                    </div>
+                    <textarea 
+                        id="inputArea" 
+                        class="editor-textarea"
+                        placeholder="请输入16进制命令，每行一条&#10;例如：0101000002000000000d"
+                        spellcheck="false"
+                    ></textarea>
+                </div>
+                <div class="hint">每行一条命令，自动忽略空格和非十六进制字符，可直接框选复制</div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="action-bar">
+                <button class="btn-primary" id="btnConvert">转换 →</button>
+                <button class="btn-secondary" id="btnSwap">⇅ 交换</button>
+                <button class="btn-secondary danger" id="btnClearAll">清空所有</button>
+            </div>
+
+            <!-- 输出区域 -->
+            <div class="panel output-panel">
+                <div class="panel-header">
+                    <h2>补全结果 (HEX)</h2>
+                    <div class="panel-actions">
+                        <span class="byte-count" id="outputByteCount">0 字节</span>
+                        <button class="btn-icon" id="btnCopyAll" title="复制全部">复制全部</button>
+                        <button class="btn-icon" id="btnClearOutput" title="清空">清空</button>
+                    </div>
+                </div>
+                <div class="textarea-wrapper" id="outputWrapper">
+                    <div class="hex-container">
+                        <div class="hex-header" id="outputHeader"></div>
+                        <div class="hex-body">
+                            <div class="hex-address-col" id="outputAddressCol"></div>
+                            <div class="hex-content selectable" id="outputDisplay"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hint">
+                    <span class="legend">
+                        <span class="legend-dot crc-dot"></span> CRC校验
+                        <span class="legend-dot end-dot"></span> 结束符7E
+                    </span>
+                    格式：原始命令 + CRC(小端) + 7E
+                </div>
+            </div>
+        </div>
+
+        <!-- 历史记录 -->
+        <div class="history-section">
+            <div class="panel-header">
+                <h2>历史记录</h2>
+                <div class="panel-actions">
+                    <button class="btn-icon" id="btnExportHistory">导出TXT</button>
+                    <button class="btn-icon danger" id="btnClearHistory">清空历史</button>
+                </div>
+            </div>
+            <div class="history-list" id="historyList">
+                <div class="empty-history">暂无历史记录</div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>CRC 参数：宽度16 · 多项式 0x1021 · 初始值 0xFFFF · 异或输出 0xFFFF · 字节反转</p>
+        </footer>
+    </div>
+
+    <script src="js/crc16.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
