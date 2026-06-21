@@ -1,0 +1,2 @@
+# QualcommInstructionCompletionTool
+高通指令补全工具，计算和存储都发生在本地保证信息安全
